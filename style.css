@@ -41,3 +41,8 @@ body{padding-bottom:30px}#tabs{display:none}
 .tiles .tile:last-child{grid-column:1/-1}
 .back{display:inline-block}
 @media(min-width:700px){body{font-size:18px}}
+
+.sec{font-size:20px;margin-bottom:8px;color:var(--a)}
+.mini{border-radius:16px;padding:10px 14px;margin:8px 0}.mini b{font:800 16.5px Cairo;display:block}
+.m0{background:var(--sky)}.m1{background:var(--mint)}.m2{background:var(--sun)}.m3{background:var(--rose)}.m4{background:var(--lav)}
+.two{display:grid;gap:10px}.good,.bad{border-radius:16px;padding:10px 14px}.good{background:var(--mint)}.bad{background:var(--rose)}.good b,.bad b{font:800 17px Cairo}

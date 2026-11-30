@@ -21,7 +21,7 @@ let h=`<button class="back" onclick="location.hash='#/train/${y}'">← أساب�
 h+=`<div class="card"><b class="h">هدف الأسبوع</b><p style="margin:4px 0">${esc(d.goal)}</p>${s.coach_note?`<div class="warn">ملاحظة المدرب: <b>${esc(s.coach_note.title)}</b><br>${esc(s.coach_note.text)}</div>`:''}</div>`;
 h+=step('s-warm','١ · إحماء',mins('إحماء'),s.warm_up.title,esc(s.warm_up.text));
 const still=`<img class="still" src="stills/${y}-${n}.png" alt="" onerror="this.remove()">`;
-const dBody=`${still}<span class="tag">${esc(d.setup_tag||'')}</span><span class="tag">${esc(d.video_length?'فيديو '+d.video_length:'')}</span><a class="yt" href="${esc(d.youtube_url)}" target="_blank" rel="noopener">▶ شاهد التمرين على يوتيوب</a><div class="lab">الإعداد</div>${li(d.setup)}<div class="lab">الخطوات</div><ol>${d.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="lab">نقاط التدريب</div>${li(d.coaching_points)}<div class="lab">أخطاء شائعة</div>${li(d.mistakes)}<div class="lab">تصعيب التمرين</div>${li(d.progression)}<p><small style="color:var(--mute)">المصدر: ${esc(d.channel)} · ${d.verified?'<span class="ok">الرابط اتفتح واتراجع ٣٠ نوفمبر ٢٠٢٦</span>':'غير مراجع'}</small></p>`;
+const dBody=`${still}<span class="tag">${esc(d.setup_tag||'')}</span><span class="tag">${esc(d.video_length?'فيديو '+d.video_length:'')}</span><a class="yt" href="${esc(d.youtube_url)}" target="_blank" rel="noopener">▶ شاهد التمرين على يوتيوب</a><div class="lab">الإعداد</div>${li(d.setup)}<div class="lab">الخطوات</div><ol>${d.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="lab">نقاط التدريب</div>${li(d.coaching_points)}<div class="lab">أخطاء شائعة</div>${li(d.mistakes)}<div class="lab">تصعيب التمرين</div>${li(d.progression)}<p><small style="color:var(--mute)">المصدر: يوتيوب · ${d.verified?'<span class="ok">الرابط اتفتح واتراجع ٣٠ نوفمبر ٢٠٢٦</span>':'غير مراجع'}</small></p>`;
 h+=step('s-main','٢ · تمرين رئيسي',mins('رئيسي'),d.title_ar+' ('+d.title_en+')',dBody);
 const t=s.tactical_or_scrimmage;
 if(s.scrimmage_rule){h+=step('s-tac','٣ · تكتيكي',mins('تكتيكي'),t.title,esc(t.text));h+=step('s-game','٤ · تقسيمة',mins('تقسيمة'),'قاعدة التقسيمة',esc(s.scrimmage_rule.text))}
@@ -29,7 +29,15 @@ else{const p3=st[2]?st[2].part:'تطبيقي',p4=st[3];h+=step('s-tac','٣ · '+
 const nx=Y.weeks.find(x=>x.n==n+1),pv=Y.weeks.find(x=>x.n==n-1);
 h+=`<div class="grid">${nx?`<button class="back" onclick="location.hash='#/train/${y}/${n+1}'">الأسبوع التالي →</button>`:'<span></span>'}${pv?`<button class="back" onclick="location.hash='#/train/${y}/${n-1}'">← الأسبوع السابق</button>`:'<span></span>'}</div>`;
 A.innerHTML=h;scrollTo(0,0)}
+
+function page(k){const P=PAGES[k],t=TABS.find(x=>x[0]===k);tabs();let h=`<button class="back" onclick="location.hash='#/'">← الرئيسية</button>`+hdr(P.title,P.sub);
+h+=`<div class="warn" style="margin-bottom:14px">${esc(P.label)}</div>`;
+P.blocks.forEach(b=>{h+=`<div class="card"><h2 class="sec">${esc(b.h)}</h2>`;if(b.p)h+=`<p>${esc(b.p)}</p>`;
+if(b.cards)h+=b.cards.map((c,i)=>`<div class="mini m${i%5}"><b>${esc(c[0])}</b><div>${esc(c[1])}</div></div>`).join('');
+if(b.list)h+=li(b.list);
+if(b.two)h+=`<div class="two"><div class="good"><b>✅ الصح</b>${li(b.two.good)}</div><div class="bad"><b>❌ الغلط</b>${li(b.two.bad)}</div></div>`;
+if(b.note)h+=`<div class="warn">${esc(b.note)}</div>`;h+=`</div>`});A.innerHTML=h;scrollTo(0,0)}
 function soon(k){const t=TABS.find(x=>x[0]===k);tabs(k);A.innerHTML=top(t[2],'')+`<div class="card soon"><b>${t[1]} ${t[2]}</b>هذا القسم قيد التجهيز.</div>`}
-function route(){if(!ok())return gate();const p=location.hash.replace(/^#\/?/,'').split('/');if(!p[0])return mainHome();if(p[0]==='train'){if(p[1]&&DATA[p[1]]){return p[2]?week(p[1],+p[2]):year(p[1])}return home()}soon(p[0])}
+function route(){if(!ok())return gate();const p=location.hash.replace(/^#\/?/,'').split('/');if(!p[0])return mainHome();if(p[0]==='train'){if(p[1]&&DATA[p[1]]){return p[2]?week(p[1],+p[2]):year(p[1])}return home()}PAGES[p[0]]?page(p[0]):soon(p[0])}
 addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
