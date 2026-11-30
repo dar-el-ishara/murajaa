@@ -1,4 +1,4 @@
-const V="murajaa-v3",P="murajaa-";
+const V="murajaa-v4",P="murajaa-";
 const FILES=["./","./index.html","./data.js","./content.js","./app.js","./style.css","./manifest.webmanifest","./fonts/Cairo.ttf","./fonts/Tajawal-Regular.ttf","./fonts/Tajawal-Medium.ttf","./fonts/Tajawal-Bold.ttf","./icons/icon-192.png","./icons/icon-512.png","./icons/logo.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
